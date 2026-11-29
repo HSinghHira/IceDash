@@ -43,6 +43,7 @@ import (
 	"github.com/HSinghHira/IceDash/internal/host"
 	"github.com/HSinghHira/IceDash/internal/media"
 	"github.com/HSinghHira/IceDash/internal/mods"
+	"github.com/HSinghHira/IceDash/internal/modules"
 	"github.com/HSinghHira/IceDash/internal/notify"
 	"github.com/HSinghHira/IceDash/internal/places"
 	userprefs "github.com/HSinghHira/IceDash/internal/prefs"
@@ -198,6 +199,8 @@ func main() {
 		// shows any the mount table scan misses.
 		srv.Storage = &storage.Client{Gateway: "http://127.0.0.1"}
 		srv.Files.Storages = srv.Storage.Dirs
+		// ZimaOS's own modules as app tiles; IceDash itself isn't one.
+		srv.Modules = &modules.Lister{Manifests: "/usr/share/casaos/modules", WWW: "/usr/share/casaos/www", Skip: []string{"icedash"}}
 	}
 	if kind == host.CasaOS {
 		srv.StockURL = casa.StockPath

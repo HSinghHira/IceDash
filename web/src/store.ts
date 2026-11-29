@@ -5,7 +5,7 @@ import * as appsApi from './api/apps'
 import * as modsApi from './api/mods'
 import * as ice from './api/icedash'
 import * as zima from './api/zimaos'
-import { toApps, type App } from './lib/apps'
+import { moduleApps, moduleId, toApps, withModules, type App } from './lib/apps'
 import { host, setHost } from './lib/host'
 import { isSortKey, type SortKey } from './lib/icestore'
 import type { IconName } from './lib/icons'
@@ -157,7 +157,13 @@ function handle(e: unknown) {
 
 async function loadApps() {
   try {
-    apps.value = toApps(await zima.appGrid(), location.hostname)
+    // ZimaOS's own modules (Photos and the like) aren't in the app grid. They
+    // open in a new tab as on the stock dashboard; a failure leaves them out.
+    const [grid, mods] = await Promise.all([zima.appGrid(), ice.modules().catch(() => [])])
+    // Admins have IceDash's own Files; members only get ZimaOS's.
+    const modApps = moduleApps(mods).filter((m) => !(user.value?.admin && m.id === moduleId('icewhale_files')))
+    for (const m of modApps) frameable.value[m.id] = false
+    apps.value = withModules(toApps(grid, location.hostname), modApps)
     appsLoaded.value = true
     void loadFrames()
   } catch (e) {

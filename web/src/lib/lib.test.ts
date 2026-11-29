@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { appUrl, counts, statusOf, toApps, type GridEntry } from './apps'
+import { appUrl, counts, moduleApps, statusOf, toApps, withModules, type GridEntry } from './apps'
 import { ago, bytes, duration, initials, pct, speed, usedOfTotal } from './format'
 import { setHost } from './host'
 import { desktopLaunchers, dockEnd, openLauncher, terminalUrl } from './launchers'
@@ -48,6 +48,18 @@ describe('apps', () => {
     const apps = toApps(grid, 'zima')
     expect(apps.map((a) => a.name)).toEqual(['AppFlowy', 'baby-schedule', 'Ente - Garage S3', 'Home Assistant'])
     expect(counts(apps)).toEqual({ running: 2, starting: 1, stopped: 1 })
+  })
+
+  it("adds ZimaOS's own modules as apps that open on the same address", () => {
+    const mods = moduleApps([
+      { name: 'icewhale_photos', title: 'Photos', url: '/modules/icewhale_photos/index.html', icon: '/modules/icewhale_photos/logo.svg' },
+      { name: 'evil', title: 'Evil', url: 'https://evil.example/' },
+    ])
+    expect(mods).toEqual([
+      { id: 'module.icewhale_photos', name: 'Photos', icon: '/modules/icewhale_photos/logo.svg', status: 'running', url: '/modules/icewhale_photos/index.html', module: true },
+    ])
+    const all = withModules(toApps(grid, 'zima'), mods)
+    expect(all.map((a) => a.name)).toEqual(['AppFlowy', 'baby-schedule', 'Ente - Garage S3', 'Home Assistant', 'Photos'])
   })
 })
 

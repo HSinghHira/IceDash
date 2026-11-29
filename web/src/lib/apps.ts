@@ -24,6 +24,23 @@ export interface App {
   status: AppStatus
   /** Where clicking opens the app; missing for entries without an address. */
   url?: string
+  /** One of ZimaOS's own modules (Photos, PeerDrop…), not a Docker app: Open and pin only. */
+  module?: boolean
+}
+
+/** A module's app ID. Docker app names have no dots, so these never clash. */
+export const moduleId = (name: string) => `module.${name}`
+
+/** ZimaOS's own modules as apps; they run with the system, so always "running". */
+export function moduleApps(list: { name: string; title: string; url: string; icon?: string }[]): App[] {
+  return list
+    .filter((m) => m && typeof m.name === 'string' && typeof m.url === 'string' && m.url.startsWith('/'))
+    .map((m) => ({ id: moduleId(m.name), name: m.title || m.name, icon: m.icon || undefined, status: 'running' as const, url: m.url, module: true }))
+}
+
+/** The Docker apps and the modules together, sorted by name. */
+export function withModules(grid: App[], mods: App[]): App[] {
+  return [...grid, ...mods].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
 }
 
 /**

@@ -223,7 +223,8 @@ const pools = computed(() =>
   }),
 )
 
-const tally = computed(() => counts(apps.value))
+// Docker apps only: ZimaOS's own modules run with the system.
+const tally = computed(() => counts(apps.value.filter((a) => !a.module)))
 const storeUrl = computed(() => (iceStoreInZimaOS.value ? dashboardUrl() : ICESTORE_SITE))
 </script>
 

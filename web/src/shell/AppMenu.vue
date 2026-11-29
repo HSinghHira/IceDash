@@ -39,7 +39,7 @@ const groups = computed<Item[][]>(() => {
       ? { id: 'unpin', label: strings.unpinFromDock, icon: 'pin', run: () => void pinIt(a.id) }
       : { id: 'pin', label: strings.pinToDock, icon: 'pin', run: () => void pinIt(a.id) },
   )
-  if (!admin.value) return [open]
+  if (!admin.value || a.module) return [open]
   const look: Item[] = []
   if (info.value?.icestore)
     look.push({ id: 'creds', label: strings.credentials, icon: 'key', more: true, run: () => openWindow('credentials', { name: a.id, title: a.name }) })

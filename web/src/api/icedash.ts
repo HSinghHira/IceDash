@@ -68,6 +68,17 @@ export interface StorageInfo {
 
 export const storage = () => request<StorageInfo>(`${base}/storage`)
 
+/** One of ZimaOS's own modules (Photos, PeerDrop, ZVM…), shown as an app. */
+export interface SystemModule {
+  name: string
+  title: string
+  /** Its page on the same address: /modules/<name>/index.html. */
+  url: string
+  icon?: string
+}
+
+export const modules = () => request<{ items: SystemModule[] }>(`${base}/modules`).then((r) => r.items ?? [])
+
 export interface Notification {
   id: number
   time: string

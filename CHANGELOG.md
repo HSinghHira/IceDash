@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.1 (2026-11-29)
+
+- **ZimaOS's own apps on the desktop.** Photos, PeerDrop, ZVM, Module Manager and the other modules ZimaOS shows on its dashboard now show as apps in IceDash too: on the desktop, in search, and ready to pin to the dock. They open in a new tab, as on the stock dashboard. Their right-click menu has Open and pin only, and the Apps card doesn't count them. A module whose files aren't on the server is left out. ZimaOS's Files module shows too, for members, who don't get IceDash's own Files. ([#1](https://github.com/HSinghHira/IceDash/issues/1))
+
 ## v1.5.0 (2026-11-27)
 
 - **Apps can update at night.** Switch on "Update at night" for an IceStore app on its page or under IceStore → Updates (admins only), and new versions install between 2 and 5 am in your clock's time zone. If an update changes the app and it doesn't come up and stay running, IceDash puts the previous version back by itself, tells you in the notifications, and doesn't install that version by itself again.

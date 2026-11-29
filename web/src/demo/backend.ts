@@ -242,6 +242,7 @@ const routes: [string, RegExp, Handler][] = [
     return ok({ down: history.at(-1)!.down, up: history.at(-1)!.up, history, interfaces: ['eth0'], uptime_sec: 1_123_200 + Math.floor((now / 1000) % 86400), device: DEVICE })
   }],
   ['GET', /^\/v2\/icedash\/storage$/, () => ok(storagePools())],
+  ['GET', /^\/v2\/icedash\/modules$/, () => ok({ items: [] })],
   ['GET', /^\/v2\/icedash\/notifications$/, () => ok({ items: notes, unread: notes.filter((n) => !n.read).length })],
   ['POST', /^\/v2\/icedash\/notifications\/read$/, (_m, b) => {
     for (const n of notes) if (!b.id || n.id === b.id) n.read = true

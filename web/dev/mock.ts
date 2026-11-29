@@ -214,6 +214,7 @@ const dynamic: [RegExp, string, (m: RegExpMatchArray, body?: unknown) => unknown
     { id: '', name: 'DATA', path: '/', main: true, trash: true, size: 222 * GB, free: 140 * GB },
     { id: 'USB_Stick', name: 'USB Stick', path: 'USB_Stick:/', main: false, trash: false, size: 58 * GB, free: 31 * GB },
   ]],
+  [/^\/v2\/icedash\/modules$/, 'GET', () => ({ items: [{ name: 'icewhale_photos', title: 'Photos', url: '/modules/icewhale_photos/index.html' }] })],
   [/^\/v2\/icedash\/storage$/, 'GET', () => ({
     health: true,
     pools: [

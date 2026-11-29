@@ -20,6 +20,7 @@ import (
 	"github.com/HSinghHira/IceDash/internal/files"
 	"github.com/HSinghHira/IceDash/internal/media"
 	"github.com/HSinghHira/IceDash/internal/mods"
+	"github.com/HSinghHira/IceDash/internal/modules"
 	"github.com/HSinghHira/IceDash/internal/notify"
 	"github.com/HSinghHira/IceDash/internal/places"
 	"github.com/HSinghHira/IceDash/internal/prefs"
@@ -85,6 +86,8 @@ type Server struct {
 	// The Storage card: ZimaOS's storages with their health (nil: only the
 	// disks Files finds, without health; CasaOS).
 	Storage *storage.Client
+	// ZimaOS's own modules (Photos, PeerDrop, ZVM…) as app tiles (nil: none; CasaOS).
+	Modules *modules.Lister
 
 	// Phase 4: themes and widgets (nil: not offered).
 	Mods *mods.Service
@@ -119,6 +122,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET "+Route+"/health", s.health)
 	mux.Handle("GET "+Route+"/system", user(s.system))
 	mux.Handle("GET "+Route+"/storage", user(s.storage))
+	mux.Handle("GET "+Route+"/modules", user(s.moduleList))
 
 	mux.Handle("GET "+Route+"/notifications", user(s.notifications))
 	mux.Handle("POST "+Route+"/notifications/read", user(s.markRead))
@@ -155,6 +159,19 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) system(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, s.System.Snapshot())
+}
+
+// ModulesView is the answer of GET /v2/icedash/modules.
+type ModulesView struct {
+	Items []modules.Module `json:"items"`
+}
+
+func (s *Server) moduleList(w http.ResponseWriter, r *http.Request) {
+	out := ModulesView{Items: []modules.Module{}}
+	if s.Modules != nil {
+		out.Items = s.Modules.List()
+	}
+	httpx.WriteJSON(w, http.StatusOK, out)
 }
 
 // StorageView is the answer of GET /v2/icedash/storage.
